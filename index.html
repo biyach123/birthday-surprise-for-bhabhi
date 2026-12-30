@@ -1,367 +1,307 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1769d2">
-    <meta name="description" content="DrugDose Study and Learning Platform">
-    <title>DrugDose | Study & Learning Platform</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>A Little World Made Just For You</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="intro" id="intro">
-        <div class="intro-logo">
-            <div class="logo-icon">✚</div>
-            <h1>Drug<span>Dose</span></h1>
-            <p>STUDY • LEARNING • KNOWLEDGE</p>
+  <!-- FLOWER + GIFT OPENING -->
+  <section id="welcomePage" class="page active">
+    <div class="intro-scene">
+      <div class="flower-field" aria-hidden="true">
+        <span>🌸</span><span>🌷</span><span>🌺</span><span>🌼</span><span>🌸</span>
+        <span>🌹</span><span>🌷</span><span>🌼</span><span>🌺</span><span>🌸</span>
+        <span>🌼</span><span>🌹</span><span>🌸</span><span>🌷</span><span>🌺</span>
+        <span>🌸</span><span>🌼</span><span>🌷</span><span>🌹</span><span>🌺</span>
+      </div>
+      <div class="intro-card">
+        <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+        <div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Open the gift">
+          <div class="gift-bow">🎀</div><div class="gift-box">🎁</div>
+          <span class="gift-hint">Tap to open</span>
         </div>
+        <h1>Someone Special<br>Is Waiting...</h1>
+        <p class="subtitle">A little world made just for you 💗</p>
+        <button class="main-button" id="welcomeNext" type="button">Open Your Surprise →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEART + ENVELOPE TRANSITION -->
+  <section id="envelopePage" class="page">
+    <div class="content-card envelope-card">
+      <p class="eyebrow">PREPARING SOMETHING SPECIAL</p>
+      <div class="heart-loader">💗</div>
+      <div class="loading-line"><span></span></div>
+      <h1>A Letter From My Heart</h1>
+      <p class="subtitle">A little love, a little laughter, and lots of surprises.</p>
+      <button class="main-button" id="openEnvelope" type="button">Open the Letter 💌</button>
+    </div>
+  </section>
+
+  <!-- PASSWORD -->
+  <section id="passwordPage" class="page">
+    <div class="content-card">
+      <div class="big-emoji">🔐</div>
+      <p class="eyebrow">A LITTLE SECRET</p>
+      <h1>Enter The Password</h1>
+      <p class="subtitle">Only someone special knows it!</p>
+      <div class="pin-display" id="pinDisplay" aria-label="Four digit password">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <input id="passwordInput" type="password" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="Password" hidden>
+      <div class="keypad" id="keypad">
+        <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+        <button type="button" data-key="clear" class="key-action">Clear</button><button type="button" data-key="0">0</button><button type="button" data-key="back" class="key-action">⌫</button>
+      </div>
+      <p id="passwordMessage" class="message" aria-live="polite">Enter the four magic numbers.</p>
+      <button class="main-button" id="unlockButton" type="button">Unlock 💗</button>
+    </div>
+  </section>
+
+  <!-- SCROLL WHEEL DATE -->
+  <section id="calendarPage" class="page">
+    <div class="content-card">
+      <div class="big-emoji">🗓️</div>
+      <p class="eyebrow">SAVE THIS SPECIAL DAY</p>
+      <h1>A Day Worth Celebrating</h1>
+      <p class="subtitle">Scroll each wheel to find the special date.</p>
+      <div class="date-picker">
+        <div class="wheel-group"><label for="dayWheel">DAY</label><div class="wheel" id="dayWheel" tabindex="0" aria-label="Select day"></div></div>
+        <div class="wheel-group"><label for="monthWheel">MONTH</label><div class="wheel" id="monthWheel" tabindex="0" aria-label="Select month"></div></div>
+        <div class="wheel-group"><label for="yearWheel">YEAR</label><div class="wheel" id="yearWheel" tabindex="0" aria-label="Select year"></div></div>
+      </div>
+      <div class="selected-date" id="selectedDate">1 January 2027</div>
+      <p class="message" id="dateMessage">Find the date that deserves a celebration. 💗</p>
+      <button class="main-button" id="dateNext" type="button">Let's Celebrate →</button>
+    </div>
+  </section>
+
+  <!-- CAKE -->
+  
+<!-- CAKE -->
+<section id="cakePage" class="page">
+  <div class="content-card">
+    <p class="eyebrow">MAKE A WISH</p>
+    <h1>A Cake Full of Magic</h1>
+    <p class="subtitle">Tap all five candles and make your wish! ✨</p>
+
+    <div class="cake-area">
+      <div class="candles">
+        <button class="candle" type="button" aria-label="Candle 1">
+          <span class="flame">🔥</span>
+        </button>
+        <button class="candle" type="button" aria-label="Candle 2">
+          <span class="flame">🔥</span>
+        </button>
+        <button class="candle" type="button" aria-label="Candle 3">
+          <span class="flame">🔥</span>
+        </button>
+        <button class="candle" type="button" aria-label="Candle 4">
+          <span class="flame">🔥</span>
+        </button>
+        <button class="candle" type="button" aria-label="Candle 5">
+          <span class="flame">🔥</span>
+        </button>
+      </div>
+
+      <div class="cake">
+        <div class="cake-icing">♡ ✨ ♡ ✨ ♡</div>
+        <div class="cake-body">🎂</div>
+      </div>
     </div>
 
-    <header class="header">
-        <a class="brand" href="#" onclick="showPage('home');return false;">
-            <span class="brand-icon">✚</span> Drug<span>Dose</span>
-        </a>
+    <p id="candleMessage" class="message">
+      Five magical candles are waiting! 💗
+    </p>
 
-        <button class="menu-toggle" id="menuOpen"
-                onclick="toggleMenu()" aria-label="Open menu"
-                aria-expanded="false">☰</button>
+    <button id="cakeNext" class="main-button hidden" type="button">
+      What's Next? →
+    </button>
+  </div>
+</section>
 
-        <nav id="navigation" class="side-menu">
-            <div class="menu-heading">
-                <span>DrugDose Menu</span>
-                <button class="menu-close" onclick="closeMenu()"
-                        aria-label="Close menu">×</button>
-            </div>
-            <a href="#" data-page="home" onclick="showPage('home');return false;">Home</a>
-            <a href="#" data-page="study" onclick="showPage('study');return false;">Study Program</a>
-            <a href="#" data-page="calculator" onclick="showPage('calculator');return false;">Calculator</a>
-            <a href="#" data-page="safety" onclick="showPage('safety');return false;">Safety Center</a>
-            <a href="#" data-page="resources" onclick="showPage('resources');return false;">Resources</a>
-            <a href="#" data-page="about" onclick="showPage('about');return false;">About Us</a>
-            <a href="#" data-page="faq" onclick="showPage('faq');return false;">FAQs</a>
-            <a href="#" data-page="privacy" onclick="showPage('privacy');return false;">Privacy</a>
-            <a href="#" data-page="disclaimer" onclick="showPage('disclaimer');return false;">Disclaimer</a>
-        </nav>
-        <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
-    </header>
 
-    <main>
-        <!-- HOME -->
-        <section id="home" class="page active">
-            <div class="hero">
-                <div class="hero-content">
-                    <span class="tag">YOUR ALL-IN-ONE LEARNING SPACE</span>
-                    <h1>Learn Anything.<span>Explore Everything.</span></h1>
-                    <p>
-                        Find video lectures, articles, research papers,
-                        notes, questions, practical experiments and
-                        educational medicine information in one place.
-                    </p>
-                    <div class="hero-buttons">
-                        <button class="primary-btn" onclick="showPage('study')">
-                            Explore Study Program →
-                        </button>
-                        <button class="secondary-btn" onclick="showPage('calculator')">
-                            Open Calculator
-                        </button>
-                    </div>
-                    <p class="hero-note">✓ Free educational resource links</p>
-                </div>
-                <div class="hero-visual">
-                    <div class="medical-circle">
-                        <span>✚</span>
-                        <div class="floating-pill">📚</div>
-                        <div class="floating-cross">✦</div>
-                    </div>
-                </div>
-            </div>
+  <!-- BALLOONS -->
+  <section id="balloonPage" class="page">
+    <div class="content-card balloon-card">
+      <p class="eyebrow">POP THE SURPRISE</p><h1>Pop The Balloons!</h1>
+      <p class="subtitle">Pop every balloon and collect the scattered letters.</p>
+      <div id="balloonArea" class="balloon-area"></div>
+      <p id="balloonMessage" class="message">13 letters are hiding here!</p>
+      <div id="collectedLetters" class="collected-letters"></div>
+      <button id="puzzleNext" class="main-button hidden" type="button">Arrange Your Letters →</button>
+    </div>
+  </section>
 
-            <div class="features">
-                <h2>Explore DrugDose</h2>
-                <p class="section-subtitle">Choose an area to get started.</p>
-                <div class="feature-grid">
-                    <div class="feature-card" onclick="showPage('study')">
-                        <div class="feature-icon">📚</div>
-                        <h3>Study Program</h3>
-                        <p>Search any topic and explore learning resources.</p>
-                    </div>
-                    <div class="feature-card" onclick="showPage('calculator')">
-                        <div class="feature-icon">🧮</div>
-                        <h3>Smart Calculator</h3>
-                        <p>General arithmetic and mathematical conversions.</p>
-                    </div>
-                    <div class="feature-card" onclick="showPage('safety')">
-                        <div class="feature-icon">🛡️</div>
-                        <h3>Safety Center</h3>
-                        <p>Learn general medicine and health safety.</p>
-                    </div>
-                    <div class="feature-card" onclick="showPage('resources')">
-                        <div class="feature-icon">🌐</div>
-                        <h3>Useful Resources</h3>
-                        <p>Visit trusted educational websites.</p>
-                    </div>
-                </div>
-            </div>
+  <!-- DRAG LETTER PUZZLE -->
+  <section id="puzzlePage" class="page">
+    <div class="content-card puzzle-card">
+      <p class="eyebrow">A LITTLE BRAIN GAME</p><h1>Arrange The Letters</h1>
+      <p class="subtitle">Drag each letter into the correct order.</p>
+      <div class="word-label">HAPPY</div><div id="happySlots" class="letter-slots"></div>
+      <div class="word-label">BIRTHDAY</div><div id="birthdaySlots" class="letter-slots"></div>
+      <p id="puzzleMessage" class="message">Drag the letters to spell HAPPY BIRTHDAY.</p>
+      <button class="main-button" id="checkPuzzleButton" type="button">Check My Answer ✨</button>
+    </div>
+  </section>
 
-            <div class="home-search">
-                <h2>What do you want to learn today?</h2>
-                <p>Enter any subject, topic or question.</p>
-                <div class="search-bar">
-                    <input id="homeTopic" type="search"
-                           placeholder="Example: Human heart, Algebra, Python..."
-                           onkeydown="if(event.key==='Enter') startHomeSearch()">
-                    <button class="primary-btn" onclick="startHomeSearch()">Search</button>
-                </div>
-            </div>
-        </section>
+  <!-- BIG REVEAL -->
+  <section id="revealPage" class="page">
+    <div class="reveal-card">
+      <div class="confetti">🎊 ✨ 🎉 🌸 🎊</div><p class="eyebrow">YOU DID IT!</p>
+      <h1 class="birthday-title">HAPPY<br>BIRTHDAY!</h1>
+      <p class="subtitle">You deserve all the happiness in the world 💗</p>
+      <div class="big-emoji">🎂💐</div>
+      <button class="main-button" id="revealNext" type="button">Enter the Surprise World →</button>
+    </div>
+  </section>
 
-        <!-- STUDY PROGRAM -->
-        <section id="study" class="page">
-            <div class="page-heading">
-                <span class="tag">STUDY PROGRAM</span>
-                <h1>Explore Any Topic</h1>
-                <p>Search a topic and choose the type of learning material.</p>
-            </div>
+  <!-- REPLACES MEMORIES -->
+  <section id="surprisePage" class="page">
+    <div class="content-card">
+      <p class="eyebrow">YOUR LITTLE MAGIC WORLD</p><h1>Pick a Little Surprise</h1>
+      <p class="subtitle">Every box is hiding something just for you.</p>
+      <div class="surprise-grid">
+        <button class="surprise-door" data-surprise="compliment"><span>💎</span><b>Compliment Gem</b><small>A sweet little reminder</small></button>
+        <button class="surprise-door" data-surprise="fortune"><span>🔮</span><b>Fortune Cookie</b><small>A happy prediction</small></button>
+        <button class="surprise-door" data-surprise="wish"><span>🫙</span><b>Wish Jar</b><small>A wish made for you</small></button>
+        <button class="surprise-door" data-surprise="giggle"><span>🎀</span><b>Giggle Box</b><small>A tiny dose of fun</small></button>
+      </div>
+      <div class="surprise-result" id="surpriseResult" aria-live="polite">Tap any surprise box to reveal its message ✨</div>
+      <button class="main-button" id="surpriseNext" type="button">A Letter From My Heart →</button>
+    </div>
+  </section>
 
-            <div class="simple-card study-search-card">
-                <label for="studyTopic">Enter your topic</label>
-                <div class="search-bar">
-                    <input id="studyTopic" type="search"
-                           placeholder="Example: Photosynthesis, HTML, World War..."
-                           onkeydown="if(event.key==='Enter') searchStudyTopic()">
-                    <button class="primary-btn" onclick="searchStudyTopic()">Search Topic</button>
-                </div>
-                <p class="small-note">You can search school subjects, science, technology, history, business, languages and medicine education.</p>
-                <div id="studyMessage" class="notice hidden" aria-live="polite"></div>
-            </div>
+  <!-- LETTER -->
+  <section id="letterPage" class="page">
+    <div class="content-card">
+      <div class="big-emoji">💌</div><p class="eyebrow">WORDS FROM MY HEART</p>
+      <h1>A Little Letter For You</h1>
+      <div class="letter"><div id="typedLetter" class="typed-letter"></div><span class="typing-cursor">|</span></div>
+      <button class="main-button hidden" id="letterNext" type="button">Final Surprise →</button>
+    </div>
+  </section>
 
-            <div class="features study-categories">
-                <h2>Choose a Learning Category</h2>
-                <p class="section-subtitle">Each category opens its own page.</p>
-                <div class="category-grid study-category-grid">
-                    <button onclick="openStudyCategory('videos')"><span>▶️</span> Video Lectures</button>
-                    <button onclick="openStudyCategory('research')"><span>🔬</span> Research Papers</button>
-                    <button onclick="openStudyCategory('articles')"><span>📰</span> Articles</button>
-                    <button onclick="openStudyCategory('notes')"><span>📝</span> Notes & Summaries</button>
-                    <button onclick="openStudyCategory('questions')"><span>❓</span> MCQs & Questions</button>
-                    <button onclick="openStudyCategory('experiments')"><span>🧪</span> Experiments & Practicals</button>
-                    <button onclick="openStudyCategory('medicine')"><span>💊</span> Medicine Education</button>
-                </div>
-            </div>
+  <!-- VIDEO LOADING PAGE -->
+  <section id="videoLoadingPage" class="page">
+    <div class="content-card video-loading-card">
+      <div class="big-emoji">🌸💗🌸</div>
+      <p class="eyebrow">A LITTLE MORE MAGIC</p>
+      <h1>Preparing Your Memories...</h1>
+      <p class="subtitle">Four little surprises, made with love.</p>
+      <div class="loading-line"><span></span></div>
+      <p class="message">A beautiful moment is waiting for you ♡</p>
+    </div>
+  </section>
 
-            <div class="simple-card">
-                <h2>How it works</h2>
-                <p>1. Enter a topic.</p>
-                <p>2. Select a learning category.</p>
-                <p>3. Open relevant search links from educational websites.</p>
-                <p>4. Use the Back to Search button to explore another category.</p>
-            </div>
-        </section>
+  <!-- FOUR VIDEOS -->
+  <section id="videoPage" class="page">
+    <div class="content-card video-card">
+      <p class="eyebrow">A LITTLE VIDEO SURPRISE</p>
+      <h1 id="videoHeading">A Special Moment For You</h1>
+      <p id="videoCounter" class="subtitle">Memory 1 of 4</p>
+      <video id="birthdayVideo" class="birthday-video"
+        controls playsinline preload="metadata">
+        <source id="birthdayVideoSource" src="assets/video-1.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+      <p id="videoMessage" class="message">A little surprise made with love ♡</p>
+      <button id="videoNext" class="main-button" type="button">Next Memory →</button>
+    </div>
+  </section>
 
-        <!-- SEPARATE CATEGORY PAGES -->
-        <section id="category-page" class="page">
-            <div class="page-heading">
-                <span class="tag">STUDY PROGRAM</span>
-                <h1 id="categoryTitle">Learning Resources</h1>
-                <p id="categoryDescription">Explore resources for your topic.</p>
-            </div>
-            <div class="category-toolbar">
-                <button class="secondary-btn" onclick="showPage('home')">⌂ Home</button>
-                <button class="secondary-btn" onclick="showPage('study')">← Back to Search</button>
-            </div>
-            <div class="simple-card">
-                <h2 id="categoryTopicHeading">Your Topic</h2>
-                <p id="categoryTopic"></p>
-                <div id="categoryLinks" class="link-list"></div>
-            </div>
-            <div class="category-toolbar bottom-toolbar">
-                <button class="secondary-btn" onclick="showPage('home')">⌂ Home</button>
-                <button class="primary-btn" onclick="showPage('study')">← Back to Search</button>
-            </div>
-            <p class="small-note center">
-                External websites have their own content, access rules and privacy policies.
-            </p>
-        </section>
+  <!-- SECRET PASSWORD AFTER VIDEOS -->
+  <section id="secretPage" class="page">
+    <div class="content-card">
+      <div class="big-emoji">🔐💗</div>
+      <p class="eyebrow">ONE LAST LITTLE SECRET</p>
+      <h1>A Secret Just For You</h1>
+      <p class="subtitle">Hint: It's My Birthday!</p>
+      <input id="secretPassword" class="secret-input"
+        type="password" inputmode="numeric" maxlength="4"
+        placeholder="Enter 4 digits" autocomplete="off">
+      <p id="secretMessage" class="message">A special date holds the key ♡</p>
+      <button id="secretUnlock" class="main-button" type="button">Unlock the Duas ✨</button>
+    </div>
+  </section>
 
-        <!-- CALCULATOR -->
-        <section id="calculator" class="page">
-            <div class="page-heading">
-                <span class="tag">MATHEMATICS TOOL</span>
-                <h1>Smart Calculator</h1>
-                <p>General calculations and standard unit conversions.</p>
-            </div>
+  <!-- TEN MAGICAL DUAS -->
+  <section id="duasPage" class="page">
+    <div class="content-card">
+      <p class="eyebrow">TEN LITTLE PRAYERS</p>
+      <h1>Ten Little Duas For You</h1>
+      <p class="subtitle">Tap each number and open a little prayer from the heart.</p>
 
-            <div class="calculator-card">
-                <h2>Basic Calculator</h2>
-                <input id="calcDisplay" class="calc-display"
-                       type="text" placeholder="0" readonly>
-                <div class="calc-grid">
-                    <button onclick="clearCalculator()" class="calc-clear">AC</button>
-                    <button onclick="deleteCalculator()">DEL</button>
-                    <button onclick="appendCalculator('%')">%</button>
-                    <button onclick="appendCalculator('/')">÷</button>
-                    <button onclick="appendCalculator('7')">7</button>
-                    <button onclick="appendCalculator('8')">8</button>
-                    <button onclick="appendCalculator('9')">9</button>
-                    <button onclick="appendCalculator('*')">×</button>
-                    <button onclick="appendCalculator('4')">4</button>
-                    <button onclick="appendCalculator('5')">5</button>
-                    <button onclick="appendCalculator('6')">6</button>
-                    <button onclick="appendCalculator('-')">−</button>
-                    <button onclick="appendCalculator('1')">1</button>
-                    <button onclick="appendCalculator('2')">2</button>
-                    <button onclick="appendCalculator('3')">3</button>
-                    <button onclick="appendCalculator('+')">+</button>
-                    <button onclick="appendCalculator('0')" class="zero-key">0</button>
-                    <button onclick="appendCalculator('.')">.</button>
-                    <button onclick="calculateResult()" class="calc-equal">=</button>
-                </div>
-                <p id="calcMessage" class="small-note" aria-live="polite"></p>
-            </div>
+      <div id="duaGrid" class="dua-grid">
+        <button class="dua-button" data-dua="0" type="button">1</button>
+        <button class="dua-button" data-dua="1" type="button">2</button>
+        <button class="dua-button" data-dua="2" type="button">3</button>
+        <button class="dua-button" data-dua="3" type="button">4</button>
+        <button class="dua-button" data-dua="4" type="button">5</button>
+        <button class="dua-button" data-dua="5" type="button">6</button>
+        <button class="dua-button" data-dua="6" type="button">7</button>
+        <button class="dua-button" data-dua="7" type="button">8</button>
+        <button class="dua-button" data-dua="8" type="button">9</button>
+        <button class="dua-button" data-dua="9" type="button">10</button>
+      </div>
 
-            <div class="simple-card converter-card">
-                <h2>Mass Unit Converter</h2>
-                <p>Convert standard units of mass for general mathematics and science learning.</p>
-                <div class="form-group">
-                    <label for="massValue">Enter value</label>
-                    <input id="massValue" type="number" min="0" step="any" placeholder="Enter a number">
-                </div>
-                <div class="form-group">
-                    <label for="massUnit">Select unit</label>
-                    <select id="massUnit">
-                        <option value="mcg">Microgram (mcg)</option>
-                        <option value="mg">Milligram (mg)</option>
-                        <option value="g" selected>Gram (g)</option>
-                        <option value="kg">Kilogram (kg)</option>
-                    </select>
-                </div>
-                <button class="primary-btn full-btn" onclick="convertMass()">Convert Mass</button>
-                <div id="massResult" class="result hidden" aria-live="polite"></div>
-            </div>
+      <div id="duaResult" class="surprise-result" aria-live="polite">
+        Your ten little duas are waiting here ♡
+      </div>
 
-            <div class="simple-card converter-card">
-                <h2>Volume Unit Converter</h2>
-                <p>Convert standard volume units for general learning.</p>
-                <div class="form-group">
-                    <label for="volumeValue">Enter value</label>
-                    <input id="volumeValue" type="number" min="0" step="any" placeholder="Enter a number">
-                </div>
-                <div class="form-group">
-                    <label for="volumeUnit">Select unit</label>
-                    <select id="volumeUnit">
-                        <option value="ml">Millilitre (mL)</option>
-                        <option value="l">Litre (L)</option>
-                    </select>
-                </div>
-                <button class="primary-btn full-btn" onclick="convertVolume()">Convert Volume</button>
-                <div id="volumeResult" class="result hidden" aria-live="polite"></div>
-            </div>
-            <div class="notice">
-                These are general mathematical conversions only. They do not calculate medicine doses, treatment quantities or prescription suitability.
-            </div>
-        </section>
+      <p id="duaProgress" class="message">0 of 10 duas opened</p>
+      <button id="finalScrollButton" class="main-button hidden" type="button">
+        FINAL SCROLL ↓
+      </button>
 
-        <!-- SAFETY -->
-        <section id="safety" class="page">
-            <div class="page-heading">
-                <span class="tag">HEALTH AWARENESS</span>
-                <h1>Safety Center</h1>
-                <p>General educational information about medicine safety.</p>
-            </div>
-            <div class="safety-grid">
-                <article class="safety-card"><div class="feature-icon">⚠️</div><h3>Medicine Allergies</h3><p>Learn why allergy information should be shared with a qualified healthcare professional.</p></article>
-                <article class="safety-card"><div class="feature-icon">💊</div><h3>Medicine Interactions</h3><p>Different medicines and supplements may interact. Ask a pharmacist to review them.</p></article>
-                <article class="safety-card"><div class="feature-icon">📋</div><h3>Medicine Labels</h3><p>Learn about active ingredients, expiry dates, storage instructions and warnings.</p></article>
-                <article class="safety-card"><div class="feature-icon">🔒</div><h3>Health Privacy</h3><p>Avoid sharing personal medical records or private information on public websites.</p></article>
-            </div>
-            <div class="notice">
-                DrugDose is not a medical service. Do not use this website to make treatment decisions. Ask a qualified doctor or pharmacist for personal medical guidance.
-            </div>
-        </section>
+      <div id="duaEnding" class="dua-ending hidden">
+        <div class="big-emoji">🌸💗🌸</div>
+        <h1>May Every Dua Come True</h1>
+        <p class="subtitle">May Allah fill your life with endless blessings. Ameen.</p>
+        <button id="partyButton" class="main-button" type="button">
+          Open Your Final Surprise 🎉
+        </button>
+      </div>
+    </div>
+  </section>
 
-        <!-- RESOURCES -->
-        <section id="resources" class="page">
-            <div class="page-heading">
-                <span class="tag">USEFUL WEBSITES</span>
-                <h1>Learning Resources</h1>
-                <p>Explore established educational and reference platforms.</p>
-            </div>
-            <div class="resource-grid">
-                <article class="resource-card"><h3>Khan Academy</h3><p>Free lessons in mathematics, science and other subjects.</p><a href="https://www.khanacademy.org/" target="_blank" rel="noopener noreferrer">Open website ↗</a></article>
-                <article class="resource-card"><h3>OpenStax</h3><p>Free textbooks and educational materials.</p><a href="https://openstax.org/" target="_blank" rel="noopener noreferrer">Open website ↗</a></article>
-                <article class="resource-card"><h3>MIT OpenCourseWare</h3><p>Open course materials from MIT.</p><a href="https://ocw.mit.edu/" target="_blank" rel="noopener noreferrer">Open website ↗</a></article>
-                <article class="resource-card"><h3>Google Scholar</h3><p>Search scholarly articles and academic research.</p><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Open website ↗</a></article>
-                <article class="resource-card"><h3>PubMed</h3><p>Search biomedical and life-science literature.</p><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">Open website ↗</a></article>
-                <article class="resource-card"><h3>PhET Simulations</h3><p>Interactive science and mathematics simulations.</p><a href="https://phet.colorado.edu/" target="_blank" rel="noopener noreferrer">Open website ↗</a></article>
-                <article class="resource-card"><h3>MedlinePlus</h3><p>Public health and medicine education.</p><a href="https://medlineplus.gov/" target="_blank" rel="noopener noreferrer">Open website ↗</a></article>
-                <article class="resource-card"><h3>WHO</h3><p>Global public health information.</p><a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">Open website ↗</a></article>
-            </div>
-        </section>
+  <!-- FINAL PARTY ENDING -->
+  <section id="partyPage" class="page">
+    <div class="reveal-card party-card">
+      <div id="partyConfetti" class="party-confetti">🎉 🎊 ✨ 🎊 🎉</div>
+      <p class="eyebrow">A FINAL WISH FROM THE HEART</p>
+      <h1 class="birthday-title">HAPPY<br>BIRTHDAY!</h1>
+      <div class="big-emoji">🎂💐💗</div>
+      <p class="subtitle">
+        May your life always be filled with love, peace,
+        happiness and countless beautiful moments.
+      </p>
+      <h2>With lots of love, Bhabhi! ♡</h2>
+      <button id="replayFromParty" class="main-button" type="button">
+        Replay the Magic ↻
+      </button>
+    </div>
+  </section>
 
-        <!-- ABOUT -->
-        <section id="about" class="page">
-            <div class="page-heading"><h1>About DrugDose</h1><p>Study, knowledge and educational discovery.</p></div>
-            <div class="simple-card">
-                <h2>Our Mission</h2>
-                <p>DrugDose organizes useful educational links so learners can explore different subjects and topics from one place.</p>
-                <h2>Our Vision</h2>
-                <p>To make learning resources easier to discover through a simple and accessible platform.</p>
-                <h2>Our Approach</h2>
-                <p>We connect learners to external educational platforms. Those platforms own and maintain their content.</p>
-            </div>
-        </section>
+  <!-- FINAL -->
+  <section id="finalPage" class="page">
+    <div class="reveal-card final-card">
+      <div class="big-emoji">🌸🎀🌸</div><p class="eyebrow">MADE WITH LOVE</p>
+      <h1>Stay Beautiful,<br>Stay Happy!</h1>
+      <p class="subtitle">The world is a little sweeter because you are in it.</p>
+      <div class="big-emoji">💗🎂💐</div>
+      <p>May your every day bring a new reason to smile.</p>
+      <button class="main-button" id="replayButton" type="button">Replay the Magic ↻</button>
+    </div>
+  </section>
 
-        <!-- FAQ -->
-        <section id="faq" class="page">
-            <div class="page-heading"><h1>Frequently Asked Questions</h1></div>
-            <div class="simple-card faq-container">
-                <details><summary>How does Study Program work?</summary><p>Enter a topic, select a category and open the relevant search links.</p></details>
-                <details><summary>Does DrugDose host every article or video?</summary><p>No. It provides links to external educational websites and topic searches.</p></details>
-                <details><summary>Is the calculator a medicine dose calculator?</summary><p>No. It performs general arithmetic and standard unit conversions only.</p></details>
-                <details><summary>Are all external resources free?</summary><p>Many resources are free, but some external websites may require an account or payment.</p></details>
-                <details><summary>Does DrugDose provide medical advice?</summary><p>No. It is an educational platform, not a substitute for a qualified healthcare professional.</p></details>
-            </div>
-        </section>
-
-        <!-- PRIVACY -->
-        <section id="privacy" class="page">
-            <div class="page-heading"><h1>Privacy Notice</h1></div>
-            <div class="simple-card">
-                <h2>Search information</h2>
-                <p>Study topics are used in your browser to create external search links. Do not enter private or sensitive personal information.</p>
-                <h2>External websites</h2>
-                <p>When you open an external link, that website may process information according to its own privacy policy.</p>
-                <h2>Calculator</h2>
-                <p>Calculations are performed in your browser. Do not use the calculator to make medical decisions.</p>
-            </div>
-        </section>
-
-        <!-- DISCLAIMER -->
-        <section id="disclaimer" class="page">
-            <div class="page-heading"><h1>Disclaimer</h1></div>
-            <div class="simple-card">
-                <p>DrugDose is an educational resource directory. It does not provide diagnosis, treatment, prescriptions, medicine dose calculations or personalized medical advice.</p>
-                <p>External links are provided for learning and discovery. DrugDose does not control or guarantee the accuracy, availability or content of third-party websites.</p>
-                <p>For personal medical questions, consult a qualified doctor or pharmacist.</p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-brand">✚ DrugDose</div>
-        <p>Study • Learning • Knowledge</p>
-        <div class="footer-links">
-            <a href="#" onclick="showPage('home');return false;">Home</a>
-            <a href="#" onclick="showPage('study');return false;">Study Program</a>
-            <a href="#" onclick="showPage('resources');return false;">Resources</a>
-            <a href="#" onclick="showPage('privacy');return false;">Privacy</a>
-            <a href="#" onclick="showPage('disclaimer');return false;">Disclaimer</a>
-        </div>
-        <p>© 2026 DrugDose. Educational platform.</p>
-    </footer>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
